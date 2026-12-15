@@ -1,0 +1,26 @@
+# pdfcraft documentation
+
+Generated index (2026-12-15): entry points for this directory.
+
+- [architecture](architecture.md)
+- [cli-batch](cli-batch.md)
+- [contributors](contributors.md)
+- [development](development.md)
+- [editing-existing-text](editing-existing-text.md)
+- [editing-images](editing-images.md)
+- [editing-multiple-objects](editing-multiple-objects.md)
+- [file-format-parity](file-format-parity.md)
+- [gaps](gaps.md)
+- [hardware-parity](hardware-parity.md)
+- [localization-parity](localization-parity.md)
+- [localization](localization.md)
+- [mcp](mcp.md)
+- [pdf-spec-parity](pdf-spec-parity.md)
+- [releasing](releasing.md)
+- [roadmap](roadmap.md)
+- [target-app-parity](target-app-parity.md)
+- [ui-parity](ui-parity.md)
+- [windows-renderer-startup](windows-renderer-startup.md)
+- [word-count](word-count.md)
+- [brand/](brand/)
+- [images/](images/)
