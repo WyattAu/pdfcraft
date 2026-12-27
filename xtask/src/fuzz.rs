@@ -25,6 +25,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use anyhow::{Result, bail};
+use units::bytes;
 
 use crate::gates::{release_cli, root};
 
@@ -228,7 +229,8 @@ enum Outcome {
 /// Address-space cap for each child on Linux and FreeBSD, in KiB (4 GiB). An input that makes us allocate
 /// without bound then fails its allocation in the child (an abort, kept as a crash finding)
 /// instead of exhausting the machine: on CI that killed the runner and lost the findings.
-const CHILD_ADDRESS_SPACE_KIB: u64 = 4 * 1024 * 1024;
+/// Named `_KIB` deliberately: the value is consumed by `ulimit -v`, which is KiB-denominated.
+const CHILD_ADDRESS_SPACE_KIB: u64 = 4 * bytes::MIB;
 
 /// The child process, under the address-space cap where the shell can set one (Linux and
 /// FreeBSD; macOS does not support `ulimit -v` and Windows has no `sh`).

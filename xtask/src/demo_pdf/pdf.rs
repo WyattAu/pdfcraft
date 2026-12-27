@@ -3,6 +3,7 @@
 use std::fmt::Write as _;
 
 use lopdf::{Dictionary, Document, Object, ObjectId, Stream, StringFormat, dictionary};
+use units::time;
 
 /// An sRGB colour with components in `0.0..=1.0`.
 #[derive(Clone, Copy, Debug)]
@@ -75,8 +76,9 @@ impl Stamp {
     }
 
     pub fn from_unix(secs: i64) -> Self {
-        let days = secs.div_euclid(86_400);
-        let rem = secs.rem_euclid(86_400);
+        // `SECS_PER_DAY` is u64; `secs` stays i64 (pre-epoch stamps are valid), so cast the constant.
+        let days = secs.div_euclid(time::SECS_PER_DAY as i64);
+        let rem = secs.rem_euclid(time::SECS_PER_DAY as i64);
         let (h, mi, s) = (rem / 3600, rem % 3600 / 60, rem % 60);
         // Civil-from-days (Howard Hinnant's algorithm).
         let z = days + 719_468;

@@ -10,10 +10,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use anyhow::{Context, anyhow, bail};
+use units::{bytes, limits};
 
 const INFO_KEYS: [&str; 8] = ["Title", "Author", "Subject", "Keywords", "Creator", "Producer", "CreationDate", "ModDate"];
-const MAX_PDF_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_PDF_TEXT_BYTES: usize = 8 * 1024 * 1024;
+const MAX_PDF_BYTES: u64 = 64 * bytes::MIB;
+const MAX_PDF_TEXT_BYTES: usize = 8 * limits::MIB;
 const MAX_PDF_PAGES: usize = 32;
 const MAX_METADATA_CHARS: usize = 1024;
 const MAX_PROBE_OUTPUT_BYTES: usize = 4096;
