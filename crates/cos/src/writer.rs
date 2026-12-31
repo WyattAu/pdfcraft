@@ -159,7 +159,7 @@ impl Default for SaveOptions {
 const OBJSTM_SIZE: usize = 100;
 /// Keep a batch's serialized body small as well as limiting its object count. One object
 /// may exceed this target; it is emitted in its own object stream without retaining a batch.
-const OBJSTM_BYTES: usize = 8 * 1024 * 1024;
+const OBJSTM_BYTES: usize = 8 * units::bytes::MIB as usize;
 
 /// Where an object lives, for the cross-reference section.
 #[derive(Clone, Copy, Debug, PartialEq)]

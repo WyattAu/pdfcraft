@@ -4,7 +4,7 @@
 use pdfcraft_cos::Document;
 
 /// The largest XMP packet read; a larger one is treated as missing.
-pub(crate) const MAX_XMP_BYTES: usize = 8 * 1024 * 1024;
+pub(crate) const MAX_XMP_BYTES: usize = 8 * units::bytes::MIB as usize;
 /// Namespace URIs of the PDF/A and PDF/UA identification schemas.
 pub(crate) const PDFA_ID: &str = "http://www.aiim.org/pdfa/ns/id/";
 pub(crate) const PDFUA_ID: &str = "http://www.aiim.org/pdfua/ns/id/";

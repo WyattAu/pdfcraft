@@ -7,7 +7,7 @@ use pdfcraft_content::{Op, parse, serialize_ops};
 use pdfcraft_cos::{Dict, Document, ObjRef, Object, Stream};
 
 const MAX_PAGES: usize = 1_000;
-const MAX_PAGE_BYTES: usize = 16 * 1024 * 1024;
+const MAX_PAGE_BYTES: usize = 16 * units::bytes::MIB as usize;
 const MAX_OPERATORS: usize = 100_000;
 const MAX_TEXT_OBJECTS: usize = 4_096;
 

@@ -12,9 +12,9 @@ use crate::x509::Certificate;
 use crate::{SignError, Time};
 
 const TST_INFO: &str = "1.2.840.113549.1.9.16.1.4";
-const MAX_RESPONSE: usize = 4 * 1024 * 1024;
-const MAX_TOKEN: usize = 2 * 1024 * 1024;
-const MAX_REQUEST: usize = 1024 * 1024;
+const MAX_RESPONSE: usize = 4 * units::bytes::MIB as usize;
+const MAX_TOKEN: usize = 2 * units::bytes::MIB as usize;
+const MAX_REQUEST: usize = units::bytes::MIB as usize;
 
 /// RFC 3161 request data. `nonce` is optional but recommended for online requests.
 #[derive(Clone, Debug, PartialEq, Eq)]

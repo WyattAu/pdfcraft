@@ -11,7 +11,7 @@ use crate::{Content, EditError};
 pub const MAX_MOVE_OBJECTS: usize = 1_000;
 const MAX_PAGE_OBJECTS: usize = 10_000;
 const MAX_COORDINATE: f64 = 1e9;
-const MAX_CONTENT_BYTES: usize = 128 * 1024 * 1024;
+const MAX_CONTENT_BYTES: usize = 128 * units::bytes::MIB as usize;
 
 /// The source inventory of an editable item. Indexes are zero-based within that inventory.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

@@ -99,7 +99,7 @@ enum XrefIndex {
 }
 
 const MAX_COMPACT_XREF_ROWS: usize = 2_000_000;
-const MAX_COMPACT_XREF_BYTES: usize = 64 * 1024 * 1024;
+const MAX_COMPACT_XREF_BYTES: usize = 64 * units::bytes::MIB as usize;
 
 impl XrefSection {
     fn has_any_entry(&self) -> bool {
@@ -418,7 +418,7 @@ pub(crate) struct ObjectReader {
 
 impl ObjectReader {
     const OBJECTS: usize = 128;
-    const STREAM_BYTES: usize = 8 * 1024 * 1024;
+    const STREAM_BYTES: usize = 8 * units::bytes::MIB as usize;
 
     pub(crate) fn get(&mut self, reference: ObjRef) -> Arc<Object> {
         self.try_get(reference).unwrap_or_else(|_| Arc::new(Object::Null))
@@ -1020,10 +1020,10 @@ impl Document {
     /// that only costs re-parsing, never correctness. Eviction keeps just the newcomer:
     /// file-backed views re-parse cheaply and editor working sets stay far below 1024.
     const EDITOR_CACHE_OBJECTS: usize = 1024;
-    const EDITOR_CACHE_BYTES: usize = 32 * 1024 * 1024;
+    const EDITOR_CACHE_BYTES: usize = 32 * units::bytes::MIB as usize;
     /// Object streams decode to megabytes each, so fewer are kept than plain objects.
     const EDITOR_OBJSTM_OBJECTS: usize = 256;
-    const EDITOR_OBJSTM_BYTES: usize = 32 * 1024 * 1024;
+    const EDITOR_OBJSTM_BYTES: usize = 32 * units::bytes::MIB as usize;
     /// Newcomers above this force a full accounting pass even below the count cap:
     /// `EDITOR_CACHE_BYTES / 128`, so 128 large newcomers always trigger a pass before the
     /// byte budget can double.

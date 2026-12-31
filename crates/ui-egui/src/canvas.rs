@@ -42,10 +42,10 @@ pub(crate) const BASE_SIDE: f32 = 2048.0;
 /// images are sampled down instead of stretched.
 const THUMB_W: f32 = 240.0;
 const THUMB_H: f32 = 320.0;
-const THUMB_BYTES: usize = 24 * 1024 * 1024;
-const PAGE_BYTES: usize = 128 * 1024 * 1024;
-const TILE_BYTES: usize = 128 * 1024 * 1024;
-const UPLOAD_BYTES_PER_FRAME: usize = 16 * 1024 * 1024;
+const THUMB_BYTES: usize = 24 * units::bytes::MIB as usize;
+const PAGE_BYTES: usize = 128 * units::bytes::MIB as usize;
+const TILE_BYTES: usize = 128 * units::bytes::MIB as usize;
+const UPLOAD_BYTES_PER_FRAME: usize = 16 * units::bytes::MIB as usize;
 const RESULTS_PER_FRAME: usize = 8;
 /// A defensive ceiling for unusually large viewports / n-up previews.
 const MAX_THUMB_DEMAND: usize = 256;

@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use super::{Mark, RedactError};
 
 /// Shared by every selected page, including fills, text and PDF operators.
-pub(super) const MAX_BYTES: usize = 8 * 1024 * 1024;
+pub(super) const MAX_BYTES: usize = 8 * units::bytes::MIB as usize;
 
 struct Output<'a> {
     bytes: Vec<u8>,

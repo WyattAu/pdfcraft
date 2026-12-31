@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 const MAX_ENTRIES: usize = 32_768;
 const MAX_DEPTH: usize = 16;
 const MAX_CONFIGS: usize = 256;
-const MAX_CONFIG_BYTES: u64 = 1024 * 1024;
+const MAX_CONFIG_BYTES: u64 = units::bytes::MIB;
 
 #[derive(Default)]
 struct Directories {

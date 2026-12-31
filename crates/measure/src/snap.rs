@@ -8,7 +8,7 @@ use std::collections::HashSet;
 const MAX_SEGMENTS: usize = 20_000;
 /// Endpoints and midpoints together, across the whole page.
 const MAX_TARGETS: usize = 2 * MAX_SEGMENTS;
-const MAX_BYTES: usize = 16 * 1024 * 1024;
+const MAX_BYTES: usize = 16 * units::bytes::MIB as usize;
 #[derive(Clone, Debug, Default)]
 pub struct Geometry {
     pub segments: Vec<[Point; 2]>,

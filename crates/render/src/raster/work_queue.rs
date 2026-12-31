@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use super::{RenderRequest, RenderedPage, RequestKind, Tile, lock};
 
-const RESULT_BYTES: usize = 32 * 1024 * 1024;
+const RESULT_BYTES: usize = 32 * units::bytes::MIB as usize;
 const RESULT_COUNT: usize = 32;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

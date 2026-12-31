@@ -1028,7 +1028,7 @@ fn serve_with(client: ControlClient, limits: Limits) -> std::io::Result<Endpoint
 /// Longest line read before a connection has authenticated. The only acceptable request then is
 /// `auth`, about a hundred bytes; a longer line is refused without buffering the rest of it.
 #[cfg(not(target_arch = "wasm32"))]
-const MAX_AUTH_LINE: usize = 4 * 1024;
+const MAX_AUTH_LINE: usize = 4 * units::bytes::KIB as usize;
 
 /// What [`read_line_limited`] found.
 #[cfg(not(target_arch = "wasm32"))]

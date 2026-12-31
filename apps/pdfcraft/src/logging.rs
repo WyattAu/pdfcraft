@@ -30,7 +30,7 @@ pub const LOG_FILE: &str = "pdfcraft.log";
 /// How many previous logs are kept (`pdfcraft.1.log` … `pdfcraft.<KEEP>.log`).
 pub const KEEP: usize = 2;
 /// The log file stops growing past this size (a runaway warning can't fill the disk).
-pub const MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;
+pub const MAX_FILE_BYTES: u64 = 16 * units::bytes::MIB;
 /// Records kept in memory until the log file is attached.
 pub const MAX_PENDING: usize = 512;
 /// The built-in filter when `RUST_LOG` is unset or empty.

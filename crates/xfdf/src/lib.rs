@@ -472,7 +472,7 @@ fn pdf_string(s: &str) -> Vec<u8> {
 // Keep aliases as aliases instead of expanding a shared graph once per use. References are
 // queued, not followed recursively, so cycles and long indirect chains cost linear work.
 const MAX_FDF_OBJECTS: usize = 100_000;
-const MAX_FDF_BYTES: usize = 64 * 1024 * 1024;
+const MAX_FDF_BYTES: usize = 64 * units::bytes::MIB as usize;
 
 /// Direct values stay borrowed: `Document::resolve` would deep-clone them. Only
 /// indirect values need an owner, and annotation bodies are never retained in discovery.

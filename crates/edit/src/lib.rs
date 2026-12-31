@@ -402,7 +402,7 @@ enum Isolation {
 }
 
 const ISOLATION_MAX_STREAMS: usize = 100_000;
-const ISOLATION_MAX_BYTES: usize = 128 * 1024 * 1024;
+const ISOLATION_MAX_BYTES: usize = 128 * units::bytes::MIB as usize;
 const ISOLATION_MAX_OPS: usize = 1_000_000;
 const ISOLATION_MAX_DEPTH: usize = 10_000;
 

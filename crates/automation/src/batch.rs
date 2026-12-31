@@ -12,7 +12,7 @@ use crate::{Args, Automation, Result, failed};
 
 const MAX_ENTRIES: usize = 10_000;
 const MAX_DEPTH: usize = 64;
-const MAX_INPUT: u64 = 512 * 1024 * 1024;
+const MAX_INPUT: u64 = 512 * units::bytes::MIB;
 
 struct Recipe<'a> {
     steps: Vec<&'a str>,

@@ -9,6 +9,7 @@ license.workspace = true
 workspace = true
 
 [dependencies]
+units-kit.workspace = true
 pdfcraft-crypt = { workspace = true }
 pdfcraft-filters = { workspace = true }
 thiserror = { workspace = true }

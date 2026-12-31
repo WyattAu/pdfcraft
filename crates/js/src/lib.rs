@@ -1008,7 +1008,7 @@ fn event_object(ctx: &mut Context, e: &Event) -> JsObject {
 // construct (a few KiB per level, several bytes of source each) by the length limit.
 
 /// Longest script, in bytes.
-pub(crate) const MAX_SCRIPT_BYTES: usize = 256 * 1024;
+pub(crate) const MAX_SCRIPT_BYTES: usize = 256 * units::bytes::KIB as usize;
 /// Largest width or precision accepted by `util.printf`.
 const MAX_PRINTF_WIDTH_PRECISION: usize = 4096;
 /// Longest `util.printf` output, in bytes.

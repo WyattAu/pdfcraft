@@ -9,6 +9,7 @@ license.workspace = true
 workspace = true
 
 [dependencies]
+units-kit.workspace = true
 pdfcraft-cos = { workspace = true }
 pdfcraft-content = { workspace = true }
 pdfcraft-fonts = { workspace = true }

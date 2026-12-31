@@ -6,7 +6,7 @@ use std::sync::{Arc, Weak};
 use pdfcraft_engine::DocId;
 use pdfcraft_render::{PageText, TextGlyph};
 
-const BYTE_BUDGET: usize = 64 * 1024 * 1024;
+const BYTE_BUDGET: usize = 64 * units::bytes::MIB as usize;
 // Also bound bookkeeping for documents with thousands of empty pages.
 const PAGE_BUDGET: usize = 4096;
 type Key = (DocId, usize);
